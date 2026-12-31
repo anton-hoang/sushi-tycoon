@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/harpoon/harpoon_hook.gd" id="1_hook_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/diver/harpoon_hook.png" id="2_hook_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hook"]
+radius = 3.5
+
+[node name="HarpoonHook" type="Area2D"]
+collision_layer = 16
+collision_mask = 13
+script = ExtResource("1_hook_script")
+
+[node name="HookSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_hook_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_hook")

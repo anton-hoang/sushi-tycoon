@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/resources/customer_data.gd" id="1_cust_script"]
+
+[resource]
+script = ExtResource("1_cust_script")
+id = &"khach_du_lich"
+display_name = "Khách Du Lịch"
+is_regular = false
+favorite_fish_ids = Array[StringName]([&"ca_moi", &"ca_hong"])
+patience_seconds = 20.0
+tip_multiplier = 1.15
+accent_color = Color(0.94, 0.72, 0.34, 1)

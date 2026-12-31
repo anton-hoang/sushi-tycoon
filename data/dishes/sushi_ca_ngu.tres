@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dish_data.gd" id="1_dish_script"]
+[ext_resource type="Resource" path="res://data/fish/ca_ngu_vay_xanh.tres" id="2_fish"]
+
+[resource]
+script = ExtResource("1_dish_script")
+id = &"sushi_ca_ngu"
+display_name = "Otoro Cá Ngừ"
+required_fish = ExtResource("2_fish")
+fish_amount = 1
+prep_time = 3.0
+price_bonus = 50

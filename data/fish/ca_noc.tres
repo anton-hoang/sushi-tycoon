@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FishData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/resources/fish_data.gd" id="1_fish_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/pufferfish.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ca_noc"
+display_name = "Cá Nóc"
+texture = ExtResource("2_tex")
+body_scale = Vector2(1, 1)
+physics_size = Vector2(36, 24)
+body_offset = Vector2(-6, 0)
+body_size = Vector2(24, 24)
+weak_spot_offset = Vector2(12, 0)
+weak_spot_size = Vector2(14, 20)
+min_depth_meters = 18.0
+max_depth_meters = 42.0
+spawn_weight = 0.85
+swim_speed = 22.0
+flee_speed = 56.0
+detect_radius = 60.0
+safe_radius = 105.0
+pull_strength = 48.0
+thrash_tension_rate = 58.0
+thrash_duration_min = 1.2
+thrash_duration_max = 2.0
+rest_duration_min = 0.85
+rest_duration_max = 1.4
+grade_a_max_time = 5.5
+grade_a_max_danger_time = 1.3
+grade_b_max_time = 10.0
+base_price = 85
+supports_dry_aging = false
+optimal_age_days = 0

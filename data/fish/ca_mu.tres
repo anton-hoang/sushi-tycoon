@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FishData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/resources/fish_data.gd" id="1_fish_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fish/grouper.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ca_mu"
+display_name = "Cá Mú"
+texture = ExtResource("2_tex")
+body_scale = Vector2(1, 1)
+physics_size = Vector2(56, 26)
+body_offset = Vector2(-9, 1)
+body_size = Vector2(40, 26)
+weak_spot_offset = Vector2(21, 2)
+weak_spot_size = Vector2(20, 22)
+min_depth_meters = 32.0
+max_depth_meters = 54.0
+spawn_weight = 0.75
+swim_speed = 24.0
+flee_speed = 64.0
+detect_radius = 74.0
+safe_radius = 128.0
+pull_strength = 56.0
+thrash_tension_rate = 56.0
+thrash_duration_min = 1.2
+thrash_duration_max = 2.1
+rest_duration_min = 0.85
+rest_duration_max = 1.45
+grade_a_max_time = 6.5
+grade_a_max_danger_time = 1.5
+grade_b_max_time = 11.5
+base_price = 120
+supports_dry_aging = true
+optimal_age_days = 2

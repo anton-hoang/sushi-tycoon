@@ -1,0 +1,444 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/dive_hud.gd" id="1_hud_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxygen_bg"]
+bg_color = Color(0.05, 0.1, 0.16, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.88, 0.96, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxygen_fill"]
+bg_color = Color(0.25, 0.82, 0.96, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tension_bg"]
+bg_color = Color(0.08, 0.08, 0.12, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.95, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tension_fill"]
+bg_color = Color(0.3, 0.84, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bag_panel"]
+bg_color = Color(0.04, 0.09, 0.16, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.82, 0.94, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_catch_popup"]
+bg_color = Color(0.04, 0.08, 0.15, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.84, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boat_prompt"]
+bg_color = Color(0.05, 0.12, 0.2, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.86, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_panel"]
+bg_color = Color(0.06, 0.12, 0.2, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.88, 0.98, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.14, 0.36, 0.52, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.92, 1, 1)
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.22, 0.52, 0.72, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.92, 0.55, 1)
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+
+[node name="DiveHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud_script")
+
+[node name="OxygenBox" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 88.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="OxygenLabel" type="Label" parent="OxygenBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "OXY 60/60"
+
+[node name="OxygenBar" type="ProgressBar" parent="OxygenBox"]
+custom_minimum_size = Vector2(78, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_oxygen_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_oxygen_fill")
+max_value = 60.0
+value = 60.0
+show_percentage = false
+
+[node name="DepthLabel" type="Label" parent="OxygenBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.96, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "SÂU 0.0m"
+
+[node name="BagBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 112.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="BagSummaryLabel" type="Label" parent="BagBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Túi: 0 (A:0 B:0 C:0) [Tab]"
+horizontal_alignment = 2
+
+[node name="BagDetailPanel" type="PanelContainer" parent="BagBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bag_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="BagBox/BagDetailPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BagBox/BagDetailPanel/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="BagHeaderLabel" type="Label" parent="BagBox/BagDetailPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "TÚI CÁ CHUYẾN LẶN"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="BagBox/BagDetailPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(132, 74)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BagItemsList" type="VBoxContainer" parent="BagBox/BagDetailPanel/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="BoatPromptPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.0
+offset_top = 34.0
+offset_right = 76.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_boat_prompt")
+
+[node name="MarginContainer" type="MarginContainer" parent="BoatPromptPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="BoatPromptLabel" type="Label" parent="BoatPromptPanel/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.48, 1)
+theme_override_font_sizes/font_size = 8
+text = "[E] Lên thuyền (Giữ 0 cá)"
+horizontal_alignment = 1
+
+[node name="CatchPopupPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -82.0
+offset_top = 20.0
+offset_right = 82.0
+offset_bottom = 54.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_catch_popup")
+
+[node name="MarginContainer" type="MarginContainer" parent="CatchPopupPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CatchPopupPanel/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="CatchGradeLabel" type="Label" parent="CatchPopupPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 9
+text = "BẮT ĐƯỢC! HẠNG A"
+horizontal_alignment = 1
+
+[node name="CatchDetailLabel" type="Label" parent="CatchPopupPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "Cá Nục Xanh • Điểm yếu • 2.4s"
+horizontal_alignment = 1
+
+[node name="TensionBox" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -30.0
+offset_right = 84.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TensionLabel" type="Label" parent="TensionBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "KÉO! (Giữ chuột trái)"
+horizontal_alignment = 1
+
+[node name="TensionBar" type="ProgressBar" parent="TensionBox"]
+custom_minimum_size = Vector2(140, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_tension_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tension_fill")
+max_value = 100.0
+show_percentage = false
+
+[node name="NoticeLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.0
+offset_top = 24.0
+offset_right = 136.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="OutOfOxygenOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.05, 0.1, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="OutOfOxygenOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OutOfOxygenPanel" type="PanelContainer" parent="OutOfOxygenOverlay/CenterContainer"]
+custom_minimum_size = Vector2(204, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="OutOfOxygenOverlay/CenterContainer/OutOfOxygenPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OutOfOxygenOverlay/CenterContainer/OutOfOxygenPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="OutOfOxygenOverlay/CenterContainer/OutOfOxygenPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.36, 0.3, 1)
+theme_override_font_sizes/font_size = 10
+text = "HẾT OXY!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="OutOfOxygenOverlay/CenterContainer/OutOfOxygenPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bạn phải quay về mặt nước
+và đánh mất toàn bộ cá trong túi."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RetryButton" type="Button" parent="OutOfOxygenOverlay/CenterContainer/OutOfOxygenPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.98, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Về thuyền"
+
+[node name="DiveSuccessOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.06, 0.12, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="DiveSuccessOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DiveSuccessPanel" type="PanelContainer" parent="DiveSuccessOverlay/CenterContainer"]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.94, 0.76, 1)
+theme_override_font_sizes/font_size = 10
+text = "LÊN THUYỀN AN TOÀN!"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "Giữ được: 0 cá (A:0 B:0 C:0) • Sâu nhất: 0.0m"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(204, 52)
+layout_mode = 2
+
+[node name="SuccessItemsList" type="VBoxContainer" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ContinueButton" type="Button" parent="DiveSuccessOverlay/CenterContainer/DiveSuccessPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.98, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Về thuyền"

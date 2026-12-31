@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/resources/dish_data.gd" id="1_dish_script"]
+[ext_resource type="Resource" path="res://data/fish/ca_hong.tres" id="2_fish"]
+
+[resource]
+script = ExtResource("1_dish_script")
+id = &"sushi_ca_hong"
+display_name = "Sashimi Cá Hồng"
+required_fish = ExtResource("2_fish")
+fish_amount = 1
+prep_time = 2.2
+price_bonus = 18
