@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CustomerData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://data/resources/customer_data.gd" id="1_cust_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/restaurant/customer_ngu_dan.png" id="2_tex"]
 
 [resource]
 script = ExtResource("1_cust_script")
@@ -11,3 +12,4 @@ favorite_fish_ids = Array[StringName]([&"ca_nuc_xanh", &"ca_mu"])
 patience_seconds = 24.0
 tip_multiplier = 1.25
 accent_color = Color(0.32, 0.72, 0.86, 1)
+texture = ExtResource("2_tex")

@@ -79,6 +79,8 @@ func get_status_label(max_ice_days: int = 2) -> String:
 			return "Bán tối nay"
 		GameEnums.StorageMode.ICED:
 			var remaining: int = maxi(0, max_ice_days - days_stored)
+			if remaining <= 0:
+				return "Ướp đá (hạn cuối hôm nay!)"
 			return "Ướp đá (còn %d ngày)" % remaining
 		GameEnums.StorageMode.AGING:
 			var target_days: int = fish_data.optimal_age_days if fish_data != null else 2

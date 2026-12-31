@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="DishData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="DishData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://data/resources/dish_data.gd" id="1_dish_script"]
 [ext_resource type="Resource" path="res://data/fish/ca_hong.tres" id="2_fish"]
+[ext_resource type="Texture2D" path="res://assets/sprites/restaurant/dishes/sushi_ca_hong.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_dish_script")
@@ -11,3 +12,4 @@ required_fish = ExtResource("2_fish")
 fish_amount = 1
 prep_time = 2.2
 price_bonus = 18
+icon = ExtResource("3_icon")

@@ -1,0 +1,124 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/restaurant/customer_seat.gd" id="1_seat_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(0.1, 0.08, 0.1, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.7, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_patience_bg"]
+bg_color = Color(0.08, 0.07, 0.09, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_patience_fill"]
+bg_color = Color(0.42, 0.86, 0.46, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_click"]
+
+[node name="CustomerSeat" type="Node2D"]
+script = ExtResource("1_seat_script")
+
+[node name="PlateSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(18, -19)
+
+[node name="CustomerSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+
+[node name="OrderBubble" type="PanelContainer" parent="."]
+visible = false
+z_index = 5
+custom_minimum_size = Vector2(56, 36)
+offset_left = -28.0
+offset_top = -69.0
+offset_right = 28.0
+offset_bottom = -33.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="MarginContainer" type="MarginContainer" parent="OrderBubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OrderBubble/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="TopRow" type="HBoxContainer" parent="OrderBubble/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="HotkeyLabel" type="Label" parent="OrderBubble/MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_font_sizes/font_size = 6
+text = "[1]"
+
+[node name="DishIcon" type="TextureRect" parent="OrderBubble/MarginContainer/VBoxContainer/TopRow"]
+custom_minimum_size = Vector2(20, 13)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FavLabel" type="Label" parent="OrderBubble/MarginContainer/VBoxContainer/TopRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 6
+text = "★"
+
+[node name="StatusLabel" type="Label" parent="OrderBubble/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 5
+text = "Nigiri Cá Mòi"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="PatienceBar" type="ProgressBar" parent="OrderBubble/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_patience_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_patience_fill")
+max_value = 20.0
+value = 20.0
+show_percentage = false
+
+[node name="ClickButton" type="Button" parent="OrderBubble"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_click")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_click")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_click")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_click")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_click")
+flat = true
+
+[node name="FeedbackLabel" type="Label" parent="."]
+visible = false
+z_index = 6
+offset_left = -34.0
+offset_top = -48.0
+offset_right = 34.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 0.9, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 7
+text = "+45G!"
+horizontal_alignment = 1

@@ -209,6 +209,33 @@ func get_total_sellable_count() -> int:
 	return count
 
 
+func get_storage_mode_counts() -> Dictionary:
+	var sell_count: int = 0
+	var iced_count: int = 0
+	var aging_count: int = 0
+	var aged_ready_count: int = 0
+	for item: FishStockItem in storage_items:
+		if item == null or item.is_spoiled:
+			continue
+		if item.is_aged_perfect:
+			sell_count += 1
+			aged_ready_count += 1
+		else:
+			match item.storage_mode:
+				GameEnums.StorageMode.SELL_NOW:
+					sell_count += 1
+				GameEnums.StorageMode.ICED:
+					iced_count += 1
+				GameEnums.StorageMode.AGING:
+					aging_count += 1
+	return {
+		"sell": sell_count,
+		"iced": iced_count,
+		"aging": aging_count,
+		"aged_ready": aged_ready_count,
+	}
+
+
 func get_available_dishes() -> Array[DishData]:
 	var available: Array[DishData] = []
 	for dish: DishData in all_dishes:
@@ -245,6 +272,49 @@ func consume_best_stock_for_dish(dish: DishData) -> FishStockItem:
 
 func process_overnight_storage() -> Dictionary:
 	return _advance_storage_list_one_night(storage_items)
+
+
+func get_overnight_forecast() -> Dictionary:
+	var will_spoil_unsold: int = 0
+	var will_spoil_expired: int = 0
+	var will_keep_iced: int = 0
+	var will_still_age: int = 0
+	var will_finish_aging: int = 0
+	var will_keep_aged: int = 0
+
+	for item: FishStockItem in storage_items:
+		if item == null or item.fish_data == null or item.is_spoiled:
+			continue
+		if item.is_aged_perfect:
+			var max_aged_day: int = item.fish_data.optimal_age_days + aging_grace_days
+			if item.days_stored + 1 > max_aged_day:
+				will_spoil_expired += 1
+			else:
+				will_keep_aged += 1
+			continue
+		match item.storage_mode:
+			GameEnums.StorageMode.SELL_NOW:
+				will_spoil_unsold += 1
+			GameEnums.StorageMode.ICED:
+				if item.days_stored + 1 > max_ice_days:
+					will_spoil_expired += 1
+				else:
+					will_keep_iced += 1
+			GameEnums.StorageMode.AGING:
+				var target_days: int = maxi(1, item.fish_data.optimal_age_days)
+				if item.days_stored + 1 >= target_days:
+					will_finish_aging += 1
+				else:
+					will_still_age += 1
+
+	return {
+		"will_spoil_unsold": will_spoil_unsold,
+		"will_spoil_expired": will_spoil_expired,
+		"will_keep_iced": will_keep_iced,
+		"will_still_age": will_still_age,
+		"will_finish_aging": will_finish_aging,
+		"will_keep_aged": will_keep_aged,
+	}
 
 
 func _advance_storage_list_one_night(items: Array[FishStockItem]) -> Dictionary:

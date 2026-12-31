@@ -1,0 +1,205 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/night_summary_panel.gd" id="1_summary_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main"]
+bg_color = Color(0.08, 0.06, 0.09, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.78, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inset"]
+bg_color = Color(0.13, 0.1, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.34, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.14, 0.3, 0.44, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.88, 0.98, 1)
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.22, 0.46, 0.64, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.92, 0.52, 1)
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_normal"]
+bg_color = Color(0.18, 0.42, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.96, 0.68, 1)
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[node name="NightSummaryPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_summary_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.05, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="Backdrop/CenterContainer"]
+custom_minimum_size = Vector2(274, 144)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_main")
+
+[node name="MarginContainer" type="MarginContainer" parent="Backdrop/CenterContainer/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
+theme_override_font_sizes/font_size = 8
+text = "TỔNG KẾT ĐÊM — NGÀY 1"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 6
+text = "Hết giờ phục vụ!"
+horizontal_alignment = 1
+
+[node name="StatsBox" type="PanelContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inset")
+
+[node name="MarginContainer" type="MarginContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/StatsBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/StatsBox/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="ServedLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/StatsBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 6
+text = "Món đã phục vụ: 0 món"
+
+[node name="LostLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/StatsBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.74, 1)
+theme_override_font_sizes/font_size = 6
+text = "Khách bỏ về: 0 khách"
+
+[node name="RevenueLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/StatsBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
+theme_override_font_sizes/font_size = 7
+text = "Doanh thu đêm: +0 G   •   Tổng tiền: 0 G"
+
+[node name="ForecastBox" type="PanelContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inset")
+
+[node name="MarginContainer" type="MarginContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ForecastBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ForecastBox/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="ForecastHeader" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ForecastBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "DỰ BÁO KHO CÁ QUA ĐÊM"
+
+[node name="ForecastKeepLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ForecastBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "Không có cá nào đang bảo quản qua đêm."
+autowrap_mode = 2
+
+[node name="ForecastWarnLabel" type="Label" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ForecastBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.96, 0.7, 1)
+theme_override_font_sizes/font_size = 6
+text = "Kho cá an toàn qua đêm."
+autowrap_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ManageStorageButton" type="Button" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ButtonsRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.84, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Sắp xếp Kho cá"
+
+[node name="NextDayButton" type="Button" parent="Backdrop/CenterContainer/MainPanel/MarginContainer/VBoxContainer/ButtonsRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.98, 1, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxFlat_next_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Qua ngày mới ->"

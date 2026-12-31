@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/restaurant/chef.gd" id="1_chef_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/restaurant/chef_sheet.png" id="2_chef_tex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prep_bg"]
+bg_color = Color(0.08, 0.09, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.88, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prep_fill"]
+bg_color = Color(1, 0.76, 0.24, 1)
+
+[node name="Chef" type="Node2D"]
+script = ExtResource("1_chef_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_chef_tex")
+hframes = 3
+
+[node name="CarriedPlate" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(0, 8)
+
+[node name="PrepProgressBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -31.0
+offset_right = 16.0
+offset_bottom = -26.0
+theme_override_styles/background = SubResource("StyleBoxFlat_prep_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_prep_fill")
+max_value = 2.0
+show_percentage = false

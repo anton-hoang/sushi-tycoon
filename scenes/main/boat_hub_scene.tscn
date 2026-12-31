@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/boat_hub_scene.gd" id="1_hub_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/boat_hub_bg.png" id="2_hub_bg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/diver/boat.png" id="3_boat_tex"]
+[ext_resource type="PackedScene" path="res://scenes/ui/storage_panel.tscn" id="4_storage_panel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.05, 0.11, 0.19, 0.9)
@@ -83,7 +84,7 @@ grow_vertical = 2
 layout_mode = 0
 offset_left = 6.0
 offset_top = 5.0
-offset_right = 86.0
+offset_right = 140.0
 offset_bottom = 33.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -108,7 +109,7 @@ text = "0 G"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.94, 1, 1)
 theme_override_font_sizes/font_size = 7
-text = "Kho cá: 0 con"
+text = "Kho:0 (Bán:0 Đá:0 Ủ:0)"
 
 [node name="ClockPanel" type="PanelContainer" parent="UILayer/BoatHUD"]
 layout_mode = 1
@@ -142,9 +143,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -126.0
+offset_left = -132.0
 offset_top = 38.0
-offset_right = 126.0
+offset_right = 132.0
 offset_bottom = 56.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_notice")
@@ -163,60 +164,6 @@ theme_override_font_sizes/font_size = 7
 text = "Thông báo"
 horizontal_alignment = 1
 autowrap_mode = 2
-
-[node name="QuickStoragePanel" type="PanelContainer" parent="UILayer/BoatHUD"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -118.0
-offset_top = -52.0
-offset_right = 118.0
-offset_bottom = 44.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
-
-[node name="MarginContainer" type="MarginContainer" parent="UILayer/BoatHUD/QuickStoragePanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 7
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 7
-theme_override_constants/margin_bottom = 5
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="HeaderRow" type="HBoxContainer" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer/VBoxContainer/HeaderRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
-theme_override_font_sizes/font_size = 8
-text = "KHO CÁ (XEM NHANH)"
-
-[node name="CloseStorageButton" type="Button" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer/VBoxContainer/HeaderRow"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 7
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
-text = "Đóng"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(216, 62)
-layout_mode = 2
-
-[node name="QuickStorageList" type="VBoxContainer" parent="UILayer/BoatHUD/QuickStoragePanel/MarginContainer/VBoxContainer/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 2
 
 [node name="ActionBar" type="HBoxContainer" parent="UILayer/BoatHUD"]
 layout_mode = 1
@@ -262,3 +209,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "Sang buổi Tối"
+
+[node name="StoragePanel" parent="UILayer/BoatHUD" instance=ExtResource("4_storage_panel")]

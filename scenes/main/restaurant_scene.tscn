@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/restaurant_scene.gd" id="1_rest_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/restaurant/sushi_stall_night.png" id="2_bg_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/restaurant/sushi_stall_counter_fg.png" id="3_counter_tex"]
+[ext_resource type="PackedScene" path="res://scenes/entities/restaurant/chef.tscn" id="4_chef_scene"]
+[ext_resource type="PackedScene" path="res://scenes/entities/restaurant/customer_seat.tscn" id="5_seat_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/restaurant_hud.tscn" id="6_hud_scene"]
+
+[node name="RestaurantScene" type="Node2D"]
+script = ExtResource("1_rest_script")
+
+[node name="StallBackground" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_bg_tex")
+centered = false
+
+[node name="Chef" parent="." instance=ExtResource("4_chef_scene")]
+position = Vector2(150, 102)
+
+[node name="CounterOverlay" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_counter_tex")
+centered = false
+
+[node name="SeatsContainer" type="Node2D" parent="."]
+
+[node name="CustomerSeat1" parent="SeatsContainer" instance=ExtResource("5_seat_scene")]
+position = Vector2(61, 138)
+seat_index = 0
+
+[node name="CustomerSeat2" parent="SeatsContainer" instance=ExtResource("5_seat_scene")]
+position = Vector2(128, 138)
+seat_index = 1
+
+[node name="CustomerSeat3" parent="SeatsContainer" instance=ExtResource("5_seat_scene")]
+position = Vector2(193, 138)
+seat_index = 2
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="RestaurantHUD" parent="UILayer" instance=ExtResource("6_hud_scene")]
